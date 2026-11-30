@@ -1,0 +1,427 @@
+
+1.Introduction 
+
+2.Generic Classes
+
+3.Bounded Types 
+
+
+4.Generic methods & wild card characters 
+
+5.communication with non generic code 
+
+
+=====================
+Introduction 
+=====================
+
+Provide Type safety 
+
+Resolve Type casting problems 
+
+
+
+===============================
+case -1   type casting 
+===============================
+
+Arrays are type safe 
+
+============
+ex -1 
+===========
+
+public class Example1 {
+
+	public static void main(String[] args) {
+		ArrayList al = new ArrayList<>();
+		al.add("A");
+		al.add("B");
+		al.add("C");
+		al.add(4);
+		String a1 = (String) al.get(0);
+		String a2 = (String) al.get(1);
+		String a3 = (String) al.get(2);
+		String a4 = (String) al.get(3);
+		System.out.println(a4);
+	}
+}
+
+o/p=   R/E ---   classCastException 
+
+----> collections are not type safe 
+
+
+
+==============================
+case -2 type casting 
+==============================
+
+In case of arrays at the time of retrieval type casting are not required bcoz there is a guarentee type of elements present inside  array 
+
+String[] name={"Vikky","sam"};
+String a1=name[0];
+
+In case of arraylist at the time of retrieval type casting mandatory required  bcoz there is no  guarentee type of elements present in array list 
+
+ArrayList a=new ArrayList<>();
+a.add("Hari");
+
+String name=a.get(0);  o/p -- CTE found object required String  
+
+
+String name=(String) a.get(0); (Explicit type casting)
+
+
+
+to overcome above problems in collections go for generics in 1.5v
+
+to hold string values generics version of array list is 
+
+ArrayList<String> al=new ArrayList<>();
+
+if we add other type other than string we get compile time error 
+
+
+hence through generics we can slove type casting problems 
+
+
+===============================                    ============================================
+ArrayList a1=new ArrayList()                        ArrayList<String> a1=new ArrayList<>()
+===============================                     =======================================
+
+Non Generic version                                 Generic Version 
+
+we can add any type of object                       we can add only string objects and type safe 
+not type safe 
+
+
+
+At time of retrieval compulsory                     At time of retrieval not required for type casting
+type casting required 
+
+
+
+
+==============
+conclusion -1 
+===============
+
+polymorphism apply for base types not for parameter type (usage of parent reference to hold child objects)
+
+ArrayList<String> l=new ArrayList<>();
+
+ArrayList is base type 
+
+String is parameter type or type parameter 
+
+
+List<String> l=new ArrayList<>();        // valid 
+
+Collection<String> l=new ArrayList<>();    // valid 
+
+ArrayList<Object> l=new ArrayList<String>();      // invalid  cte -- found string required object 
+
+Collections only hold Interface and Class and hold objects not primitives 
+
+
+1.5v generic version of arraylist class declared as follows 
+
+class AL<T>{
+
+    void add(T t);
+
+    public T get(T t){
+        return T;
+    }
+
+}
+
+
+class AL<String>{
+
+    void add(String s);
+
+    public String get(String s){
+        return s;
+    }
+
+}
+
+
+
+
+==================
+Generic Classes
+===================
+
+we can define our own generic class
+
+class Account<T>{
+
+}
+
+Account<Gold> gold=new Account<>();
+Account<Silver> silver=new Account<>();
+Account<Platinum> platinum=new Account<>();
+
+
+=============
+ex -1 
+=============
+
+public class Gen<T> {
+
+	T t;
+
+	Gen(T t) {
+		this.t = t;
+	}
+
+	public void show() {
+		System.out.println("Type of object is " + t.getClass().getName());
+	}
+
+	public void obj() {
+		System.out.println(t);
+	}
+
+}
+
+
+public class GenMain {
+
+	public static void main(String[] args) {
+		Gen<Integer> i=new Gen<>(10);
+		i.show();
+		i.obj();
+		
+		Gen<String> i2=new Gen<>("Hello");
+		i2.show();
+		i2.obj();
+		
+		Gen<Double> i3=new Gen<>(10.7);
+		i3.show();
+		i3.obj();
+		
+	}
+
+}
+
+========
+O/P- 
+========
+
+Type of object is java.lang.Integer
+10
+Type of object is java.lang.String
+Hello
+Type of object is java.lang.Double
+10.7
+
+
+
+
+
+
+======================
+Bounded Types 
+=====================
+we can bound type parameter for a particular range by using extends keyword such types are bounded types 
+
+    class Test<T> {
+
+    }
+
+    As a type parameter we can pass any type and there are no restrictions hence it is unbounded type 
+
+
+    Test<Integer> t1=new test<>();
+    Test<String> t2=new Test<>();
+
+    Syntax for bounded types 
+
+    class Test<T extends X>{
+
+    }
+
+    X can either class or interface 
+
+    if X is a class as a type parameter we can pass either X type or its child class 
+
+    if X is a Interface as a type parameter we can pass either X type or its implementation class
+
+
+    public class Test<T extends Number> {
+
+	public static void main(String[] args) {
+		Test<Integer> t=new Test<>();               // valid
+		Test<Double> d=new Test<>();                // valid 
+        Test<String> d=new Test<>();                // invalid 
+	}
+
+    }
+
+
+    public class Test<T extends Runnable> {
+
+	public static void main(String[] args) {
+
+
+		Test<Thread> t=new Test<>();                // valid
+		Test<Runnable> d=new Test<>();              // valid
+        Test<String> d=new Test<>();                // invalid 
+
+	}
+
+}
+
+
+we can define bounded types even in combination also 
+
+==========
+ ex -- 1
+==========
+
+class Test<T extends Number & Runnable>{
+
+}
+
+As type parameter we can take anything which should be child class of number and implements Runnable interface.
+
+
+
+class Test<T extends Runnable & Comparable>               // valid 
+
+class Test<T extends Number & Runnable & Comparable>        // valid 
+
+class  Test<T extends Number & Thread>                      //invalid multiple inheritence
+
+class Test<T extends Runnable & Number>                     // invalid first class and then interface 
+
+
+
+
+===========
+Note  -1 
+=============
+
+we can define bounded types only by using extends keyword we can not use implements and super keyword.
+
+we can replace implements keyword purpose with extends key word.
+
+
+class Test<T extends Number>            // valid 
+
+class Test<T implements Runnable>       // invalid
+
+
+class Test<T extends Runnable>          // valid 
+
+class Test<T super String >                // invalid 
+
+
+As the type parameter 'T' we can take any java identifier 
+
+based on our requirement we can declare any type of parameters all there type parameters separated with comma(',')
+
+class Test<A,B>{
+
+}
+
+class Test<A,B,C>{
+
+
+}
+
+HashMap<Integer,Integer>{
+
+}
+
+
+
+================================================
+Generic Methods and wild card character (?)
+================================================
+
+
+1. m1(ArrayList<String> al)
+==============================
+
+we call this method by passing ArrayList of only string type 
+
+=============================
+2. m1(ArrayList<?> al)
+==========================
+with in method we can not add anything except null 
+
+null is allowed bcoz it is valid for any type 
+
+these methods useful for read only 
+
+
+
+======================================
+3. m1(ArrayList<? extends X> al)
+======================================
+
+X can be either class or interface 
+
+if X is class we call it by either By its Class Name or its child class 
+
+
+if X is Interface we call it by either By its Interface name or its implementation class 
+
+with in method we can not add anything to list except null we can not type exactly 
+
+Best suitable for read only operations 
+
+
+
+
+======================================
+4. m1(ArrayList<? super X> al)
+======================================
+
+X can be either class or interface 
+
+if X is class we call it by either By its Class Name or its Super class 
+
+
+if X is Interface we call it by either By  ArrayList<X> type  or its super class  implementation class X 
+
+
+
+
+
+
+=======================================
+Generic Area and Non Generic Area  
+=======================================
+
+if we send an generic value to non generic area it behaves like non generic 
+
+if we send non generic value to generic area it behaves like generic value
+
+
+
+type safety and type casting applicable for compile time only 
+
+At time of compilation as last step generic syntax is removed hence jvm generic syntax won't be available 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
